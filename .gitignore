@@ -1,0 +1,6 @@
+datasets/*
+!datasets/SOURCES.md
+runs/
+*.pt
+.ipynb_checkpoints/
+__pycache__/
