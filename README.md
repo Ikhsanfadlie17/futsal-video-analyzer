@@ -11,9 +11,11 @@ Proyek portofolio computer vision untuk mendeteksi orang dan bola dari rekaman f
 
 ## Data dan eksperimen
 
-Fine-tuning akan memakai Futsal Player and Ball Detection v7 dari Moedjaheed, dengan 475 gambar latih, 197 validasi, dan 120 uji. Simpan arsip, video, dan bobot model secara lokal. Lihat lisensi serta atribusi di [catatan sumber data](datasets/SOURCES.md).
+Jalankan [notebook fine-tuning](notebooks/02-fine-tuning.ipynb) di Colab dengan GPU. Unggah `futsal-player-ball-v7-yolo26.zip` dari folder `datasets/` melalui sidebar **Files**, lalu jalankan sel berurutan. Percobaan pertama melatih YOLO26n selama 10 epoch dan menyediakan ZIP berisi `best.pt` dan `results.csv`.
 
-Tahap berikutnya adalah fine-tuning, tracking pemain dengan ByteTrack, lalu membandingkan deteksi bola kedua model pada klip uji yang sama.
+Dataset Futsal Player and Ball Detection v7 dari Moedjaheed berisi 475 gambar latih, 197 validasi, dan 120 uji. Simpan arsip, video, dan bobot model secara lokal. Lisensi, atribusi, dan sumber ZIP tercantum di [catatan sumber data](datasets/SOURCES.md).
+
+Setelah bobot tersedia, bandingkan deteksi bola kedua model pada klip yang sama dan tambahkan tracking pemain dengan ByteTrack.
 
 ## Simpan perubahan notebook
 
