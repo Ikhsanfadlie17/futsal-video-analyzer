@@ -1,6 +1,23 @@
 # Futsal Video Analyzer
 
-Proyek portofolio computer vision untuk mendeteksi orang dan bola dari rekaman futsal. Notebook pertama menghasilkan video beranotasi dengan YOLO26n pralatih. Video itu menjadi pembanding untuk eksperimen fine-tuning pada rekaman futsal.
+Proyek computer vision untuk mendeteksi bola, pemain, dan wasit pada rekaman futsal dengan YOLO26n, serta memberi ID pelacakan pada pemain dengan ByteTrack. Notebook pertama memakai YOLO26n pralatih sebagai pembanding untuk model yang dilatih pada dataset futsal.
+
+## Hasil pada data uji
+
+Pada 120 gambar uji dengan 99 bola berlabel, kedua model dievaluasi pada ukuran masukan 640 piksel, ambang confidence 0,25, dan IoU pencocokan minimal 0,50.
+
+| Model | Bola terdeteksi benar | Prediksi salah | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| YOLO26n pralatih | 1 dari 99 | 4 | 20,0% | 1,0% |
+| YOLO26n fine-tuned | 44 dari 99 | 18 | 71,0% | 44,4% |
+
+Model fine-tuned mendapat **mAP50 70,7%** pada split uji. AP50 per kelas adalah **92,7% untuk pemain**, **68,2% untuk wasit**, dan **51,3% untuk bola**. Beberapa split memuat frame dari rekaman sumber yang sama, sehingga pengujian pada pertandingan berbeda diperlukan untuk mengukur generalisasi.
+
+## Demo video
+
+Notebook evaluasi menghasilkan `perbandingan-bola.mp4` dengan hasil kedua model berdampingan dan `tracking-pemain.mp4` dengan ID dari ByteTrack. Kedua video memuat 672 frame dari klip yang sama. Sel terakhir mengunduh video dan tabel evaluasi dalam satu ZIP.
+
+Pada klip demo, sebagian pemain yang terlihat belum mendapat ID secara konsisten. Percobaan menurunkan confidence deteksi bola dari 0,25 ke 0,15 juga menambah 11 kotak salah yang mengelilingi pemain.
 
 ## Jalankan di Google Colab
 
@@ -15,7 +32,7 @@ Jalankan [notebook fine-tuning](notebooks/02-fine-tuning.ipynb) di Colab dengan 
 
 Dataset Futsal Player and Ball Detection v7 dari Moedjaheed berisi 475 gambar latih, 197 validasi, dan 120 uji. Simpan arsip, video, dan bobot model secara lokal. Lisensi, atribusi, dan sumber ZIP tercantum di [catatan sumber data](datasets/SOURCES.md).
 
-Setelah bobot tersedia, bandingkan deteksi bola kedua model pada klip yang sama dan tambahkan tracking pemain dengan ByteTrack.
+Gunakan [notebook evaluasi dan tracking](notebooks/03-evaluasi-dan-tracking.ipynb) untuk menguji bobot pada 120 gambar, membandingkan deteksi bola, dan membuat video dengan ID pemain dari ByteTrack. Notebook memakai ZIP dataset, ZIP hasil tahap 02, dan klip video yang sama dengan baseline.
 
 ## Simpan perubahan notebook
 
